@@ -1,0 +1,3701 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmirStudy - پلتفرم هوشمند یادگیری</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQW1pclN0dWR5Iiwic2hvcnRfbmFtZSI6IkFtaXJTdHVkeSIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGEwYTBhIiwidGhlbWVfY29sb3IiOiIjNjY3ZWVhIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU1USTRJaUJvWldsbmFIUTlJakV5T0NJZ2RtbGxkMEp2ZUQwaU1DQXdJREV5T0NBeU9EZ2lJSGh0Ykc1elBTSm9kSFJ3T2k4dmQzZDNMbmN6TG05eVp5OHlNREF3TDNOMlp5SStQSEpsWTNRZ2QybGtkR2c5SWpFeU9DSWdhR1ZwWjJoMFBTSXlPRGdpSUhKNFBTSTJOQ0lnWm1sc2JEMGlJelkyTjJWbFlTSXZQand2YzNablBnPT0iLCJzaXplcyI6IjEyOHgxMjgiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Neural Network Background */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(119, 198, 255, 0.3) 0%, transparent 50%);
+        }
+
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .neural-node {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform-origin: left center;
+            animation: flow 4s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes flow {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Navigation */
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            line-height: 0.9;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite, float 6s ease-in-out infinite;
+            text-shadow: 0 0 50px rgba(255, 107, 107, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 2rem);
+            color: #ccc;
+            text-align: center;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            animation: floatRandom 8s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatRandom {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -30px) rotate(90deg); }
+            50% { transform: translate(-15px, -20px) rotate(180deg); }
+            75% { transform: translate(-25px, 10px) rotate(270deg); }
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Study Dashboard */
+        .study-dashboard {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .progress-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .progress-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            stroke: url(#gradient);
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: progressAnimation 2s ease-out forwards;
+        }
+
+        @keyframes progressAnimation {
+            to { stroke-dashoffset: 113; }
+        }
+
+        /* Interactive Elements */
+        .interactive-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .interactive-btn:hover::before {
+            left: 100%;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Study Timer */
+        .study-timer {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Subject Cards */
+        .subject-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .subject-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Advanced AI Chat Interface */
+        .ai-chat-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .ai-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            border: 2px solid #0a0a0a;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            position: relative;
+            animation: messageSlideIn 0.3s ease-out;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-bottom-right-radius: 8px;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 8px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            border-bottom-left-radius: 8px;
+            max-width: 70%;
+            align-self: flex-start;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typingDots 1.4s ease-in-out infinite both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes typingDots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .chat-input-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 1rem 1.5rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Progress Charts */
+        .progress-chart {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: chartShimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes chartShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Quiz Interface */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Support Chat */
+        .support-chat {
+            position: fixed;
+            bottom: 120px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transform: scale(0) translateY(50px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .support-chat.active {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Power Save Mode */
+        .power-save-indicator {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1001;
+        }
+
+        .power-save-indicator.active {
+            display: flex;
+        }
+
+        /* Study Statistics */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Calendar */
+        .calendar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .calendar-day {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2px;
+        }
+
+        .calendar-day:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .calendar-day.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .calendar-day.has-study {
+            background: rgba(255, 107, 107, 0.3);
+            border: 1px solid #ff6b6b;
+        }
+
+        /* Notes Section */
+        .note-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .note-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .glass-card {
+                padding: 1.5rem;
+            }
+
+            .ai-chat-fullscreen {
+                padding: 0;
+            }
+
+            .chat-messages {
+                padding: 1rem;
+            }
+
+            .chat-input-container {
+                padding: 1rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a67d8, #6b46c1);
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            margin: 0 2px;
+            animation: loadingDots 1.4s ease-in-out infinite both;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes loadingDots {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Study Mode Overlay */
+        .study-mode-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .study-mode-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 3rem;
+        }
+
+        /* Particle System */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* Study Methods */
+        .study-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .study-method:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .method-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #4ecdc4;
+        }
+
+        .method-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .method-steps li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .method-steps li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            right: 0;
+            top: 0.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .method-steps {
+            counter-reset: step-counter;
+        }
+    </style>
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div class="neural-bg"></div>
+    <div class="neural-network" id="neuralNetwork"></div>
+
+    <!-- Power Save Indicator -->
+    <div id="powerSaveIndicator" class="power-save-indicator">
+        <i class="fas fa-battery-half"></i>
+        <span>حالت ذخیره انرژی فعال</span>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle ml-2"></i>
+        <span id="notificationText">عملیات با موفقیت انجام شد</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo">AmirStudy</div>
+
+                <nav class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#dashboard" class="nav-item">داشبورد</a>
+                    <a href="#subjects" class="nav-item">دروس</a>
+                    <a href="#schedule" class="nav-item">برنامه</a>
+                    <a href="#progress" class="nav-item">پیشرفت</a>
+                    <a href="#notes" class="nav-item">یادداشت‌ها</a>
+                    <a href="#quiz" class="nav-item">آزمون</a>
+                </nav>
+
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="interactive-btn" onclick="togglePowerSave()">
+                        <i class="fas fa-battery-half ml-2"></i>
+                        ذخیره انرژی
+                    </button>
+                    <button class="interactive-btn" onclick="toggleStudyMode()">
+                        <i class="fas fa-brain ml-2"></i>
+                        حالت مطالعه
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container mx-auto px-6 text-center relative">
+            <!-- Floating Elements -->
+            <div class="floating-element" style="top: 20%; left: 10%; font-size: 3rem;">📚</div>
+            <div class="floating-element" style="top: 30%; right: 15%; font-size: 2.5rem;">🧠</div>
+            <div class="floating-element" style="bottom: 30%; left: 20%; font-size: 2rem;">⚡</div>
+            <div class="floating-element" style="bottom: 20%; right: 25%; font-size: 3.5rem;">🎯</div>
+            <div class="floating-element" style="top: 50%; left: 5%; font-size: 2rem;">💡</div>
+            <div class="floating-element" style="top: 60%; right: 8%; font-size: 2.5rem;">🚀</div>
+
+            <h1 class="hero-title">AmirStudy</h1>
+            <p class="hero-subtitle">پلتفرم هوشمند یادگیری با قدرت هوش مصنوعی پیشرفته</p>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+                <button class="interactive-btn text-lg px-8 py-4" onclick="startStudySession()">
+                    <i class="fas fa-play ml-2"></i>
+                    شروع مطالعه
+                </button>
+                <button class="interactive-btn text-lg px-8 py-4" onclick="showAdvancedAI()">
+                    <i class="fas fa-robot ml-2"></i>
+                    مربی هوشمند پیشرفته
+                </button>
+                <button class="interactive-btn text-lg px-8 py-4" onclick="showSupportChat()">
+                    <i class="fas fa-headset ml-2"></i>
+                    پشتیبانی
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4">داشبورد هوشمند مطالعه</h2>
+                <p class="text-xl text-gray-400">آمار و پیشرفت مطالعاتی شما با تحلیل هوش مصنوعی</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Study Progress -->
+                <div class="glass-card">
+                    <h3 class="text-2xl font-bold mb-6 text-center">پیشرفت امروز</h3>
+                    <div class="flex justify-center mb-6">
+                        <div class="progress-ring">
+                            <svg>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#ff6b6b"/>
+                                        <stop offset="50%" style="stop-color:#4ecdc4"/>
+                                        <stop offset="100%" style="stop-color:#45b7d1"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="progress-bg" cx="60" cy="60" r="45"/>
+                                <circle class="progress-bar" cx="60" cy="60" r="45"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-2xl font-bold" id="todayProgress">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-gray-400" id="studyTimeText">6 ساعت از 8 ساعت هدف</p>
+                        <button class="interactive-btn mt-4" onclick="showProgressDetails()">
+                            جزئیات پیشرفت
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advanced Study Timer -->
+                <div class="study-timer">
+                    <h3 class="text-xl font-bold mb-4">تایمر پومودورو پیشرفته</h3>
+                    <div class="timer-display" id="studyTimer">25:00</div>
+                    <div class="text-sm text-gray-400 mb-4" id="timerMode">حالت تمرکز</div>
+                    <div class="flex justify-center space-x-4 space-x-reverse mb-4">
+                        <button class="interactive-btn" onclick="startTimer()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="interactive-btn" onclick="pauseTimer()">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="interactive-btn" onclick="resetTimer()">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-center space-x-2 space-x-reverse">
+                        <button class="text-sm px-3 py-1 bg-blue-500/20 rounded-full" onclick="setTimerMode('focus', 25)">
+                            تمرکز (25 دقیقه)
+                        </button>
+                        <button class="text-sm px-3 py-1 bg-green-500/20 rounded-full" onclick="setTimerMode('break', 5)">
+                            استراحت (5 دقیقه)
+                        </button>
+                        <button class="text-sm px-3 py-1 bg-purple-500/20 rounded-full" onclick="setTimerMode('long', 15)">
+                            استراحت طولانی (15 دقیقه)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="glass-card">
+                    <h3 class="text-2xl font-bold mb-6 text-center">آمار هوشمند</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="stat-card">
+                            <span class="stat-number" data-target="127">0</span>
+                            <span class="text-sm text-gray-400">ساعت مطالعه</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-target="23">0</span>
+                            <span class="text-sm text-gray-400">درس تکمیل شده</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-target="89">0</span>
+                            <span class="text-sm text-gray-400">درصد موفقیت</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-target="15">0</span>
+                            <span class="text-sm text-gray-400">روز پیاپی</span>
+                        </div>
+                    </div>
+                    <button class="interactive-btn w-full mt-4" onclick="showDetailedStats()">
+                        آمار تفصیلی
+                    </button>
+                </div>
+            </div>
+
+            <!-- Beautiful Progress Chart -->
+            <div class="glass-card mb-8">
+                <h3 class="text-2xl font-bold mb-6">نمودار پیشرفت هفتگی</h3>
+                <div class="progress-chart relative">
+                    <div class="absolute top-0 left-0 w-full h-full">
+                        <div class="grid grid-cols-7 h-full">
+                            <div class="border-l border-white/10"></div>
+                            <div class="border-l border-white/10"></div>
+                            <div class="border-l border-white/10"></div>
+                            <div class="border-l border-white/10"></div>
+                            <div class="border-l border-white/10"></div>
+                            <div class="border-l border-white/10"></div>
+                            <div></div>
+                        </div>
+                        <div class="absolute left-0 top-0 w-full h-full">
+                            <div class="h-1/4 border-b border-white/10"></div>
+                            <div class="h-1/4 border-b border-white/10"></div>
+                            <div class="h-1/4 border-b border-white/10"></div>
+                            <div class="h-1/4"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between h-full relative z-10">
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-blue-600 via-blue-400 to-blue-300 rounded-t-lg shadow-lg hover:shadow-blue-500/50 transition-all duration-300 relative" style="height: 60%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    3.2 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">شنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-green-600 via-green-400 to-green-300 rounded-t-lg shadow-lg hover:shadow-green-500/50 transition-all duration-300 relative" style="height: 80%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    4.1 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">یکشنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-purple-600 via-purple-400 to-purple-300 rounded-t-lg shadow-lg hover:shadow-purple-500/50 transition-all duration-300 relative" style="height: 45%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-purple-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    2.3 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">دوشنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-red-600 via-red-400 to-red-300 rounded-t-lg shadow-lg hover:shadow-red-500/50 transition-all duration-300 relative" style="height: 90%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    4.8 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">سه‌شنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-yellow-600 via-yellow-400 to-yellow-300 rounded-t-lg shadow-lg hover:shadow-yellow-500/50 transition-all duration-300 relative" style="height: 70%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    3.7 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">چهارشنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-indigo-600 via-indigo-400 to-indigo-300 rounded-t-lg shadow-lg hover:shadow-indigo-500/50 transition-all duration-300 relative" style="height: 85%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-indigo-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    4.4 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">پنج‌شنبه</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="chart-bar w-16 bg-gradient-to-t from-pink-600 via-pink-400 to-pink-300 rounded-t-lg shadow-lg hover:shadow-pink-500/50 transition-all duration-300 relative" style="height: 95%">
+                                <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-pink-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                                    5.1 ساعت
+                                </div>
+                            </div>
+                            <span class="text-sm mt-3 font-medium">جمعه</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 text-xs text-gray-400 flex justify-between w-full px-2">
+                        <span>0 ساعت</span>
+                        <span>2.5 ساعت</span>
+                        <span>5 ساعت</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="py-20 bg-black/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4">دروس و روش‌های مطالعه</h2>
+                <p class="text-xl text-gray-400">مدیریت هوشمند دروس با راهنمای مطالعه تخصصی</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="subject-card" onclick="openSubjectDetails('math')">
+                    <span class="subject-icon">📐</span>
+                    <h3 class="text-xl font-bold mb-2">ریاضی</h3>
+                    <p class="text-gray-400 mb-4">جبر و هندسه</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">75% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('physics')">
+                    <span class="subject-icon">⚛️</span>
+                    <h3 class="text-xl font-bold mb-2">فیزیک</h3>
+                    <p class="text-gray-400 mb-4">مکانیک و الکترومغناطیس</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-green-500 to-blue-500 h-2 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">60% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('chemistry')">
+                    <span class="subject-icon">🧪</span>
+                    <h3 class="text-xl font-bold mb-2">شیمی</h3>
+                    <p class="text-gray-400 mb-4">شیمی آلی و معدنی</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-red-500 to-pink-500 h-2 rounded-full" style="width: 45%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">45% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('biology')">
+                    <span class="subject-icon">🧬</span>
+                    <h3 class="text-xl font-bold mb-2">زیست‌شناسی</h3>
+                    <p class="text-gray-400 mb-4">سلول و ژنتیک</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-2 rounded-full" style="width: 80%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">80% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('literature')">
+                    <span class="subject-icon">📖</span>
+                    <h3 class="text-xl font-bold mb-2">ادبیات</h3>
+                    <p class="text-gray-400 mb-4">شعر و نثر کلاسیک</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">90% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('history')">
+                    <span class="subject-icon">🏛️</span>
+                    <h3 class="text-xl font-bold mb-2">تاریخ</h3>
+                    <p class="text-gray-400 mb-4">تاریخ ایران و جهان</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-indigo-500 to-blue-500 h-2 rounded-full" style="width: 55%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">55% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="openSubjectDetails('english')">
+                    <span class="subject-icon">🌍</span>
+                    <h3 class="text-xl font-bold mb-2">زبان انگلیسی</h3>
+                    <p class="text-gray-400 mb-4">گرامر و مکالمه</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-gradient-to-r from-teal-500 to-green-500 h-2 rounded-full" style="width: 70%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">70% تکمیل شده</p>
+                    <button class="interactive-btn w-full text-sm">
+                        روش مطالعه
+                    </button>
+                </div>
+
+                <div class="subject-card" onclick="addNewSubject()">
+                    <span class="subject-icon">➕</span>
+                    <h3 class="text-xl font-bold mb-2">درس جدید</h3>
+                    <p class="text-gray-400 mb-4">اضافه کردن درس</p>
+                    <button class="interactive-btn w-full mt-4">
+                        <i class="fas fa-plus ml-2"></i>
+                        افزودن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4">آزمون‌های هوشمند</h2>
+                <p class="text-xl text-gray-400">تست‌های تطبیقی با تحلیل عملکرد</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="quiz-container" id="quizContainer">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">سوال <span id="questionNumber">1</span> از <span id="totalQuestions">10</span></h3>
+                        <div class="text-sm text-gray-400">
+                            <span id="quizTimer">10:00</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="questionText">
+                        مشتق تابع f(x) = x³ + 2x² - 5x + 3 کدام است؟
+                    </div>
+
+                    <div class="space-y-3" id="quizOptions">
+                        <div class="quiz-option" onclick="selectOption(0)">
+                            <span>الف) 3x² + 4x - 5</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(1)">
+                            <span>ب) x² + 2x - 5</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(2)">
+                            <span>ج) 3x² + 2x - 5</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(3)">
+                            <span>د) 3x + 4x - 5</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-8">
+                        <button class="interactive-btn" onclick="previousQuestion()" id="prevBtn" disabled>
+                            <i class="fas fa-chevron-right ml-2"></i>
+                            سوال قبل
+                        </button>
+                        <button class="interactive-btn" onclick="nextQuestion()" id="nextBtn">
+                            سوال بعد
+                            <i class="fas fa-chevron-left mr-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">📐</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون ریاضی</h4>
+                        <p class="text-gray-400 mb-4">5 سوال - 10 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('math')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">⚛️</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون فیزیک</h4>
+                        <p class="text-gray-400 mb-4">5 سوال - 10 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('physics')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">🧪</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون شیمی</h4>
+                        <p class="text-gray-400 mb-4">5 سوال - 10 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('chemistry')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">🧬</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون زیست‌شناسی</h4>
+                        <p class="text-gray-400 mb-4">5 سوال - 10 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('biology')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">📖</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون ادبیات</h4>
+                        <p class="text-gray-400 mb-4">3 سوال - 8 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('literature')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">🏛️</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون تاریخ</h4>
+                        <p class="text-gray-400 mb-4">3 سوال - 8 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('history')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">🌍</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون زبان انگلیسی</h4>
+                        <p class="text-gray-400 mb-4">3 سوال - 8 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startQuiz('english')">
+                            شروع آزمون
+                        </button>
+                    </div>
+
+                    <div class="glass-card text-center hover:scale-105 transition-transform">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h4 class="text-lg font-bold mb-2">آزمون جامع</h4>
+                        <p class="text-gray-400 mb-4">20 سوال - 30 دقیقه</p>
+                        <button class="interactive-btn w-full" onclick="startComprehensiveQuiz()">
+                            شروع آزمون
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 bg-black/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4">برنامه هفتگی هوشمند</h2>
+                <p class="text-xl text-gray-400">مدیریت زمان و برنامه‌ریزی با هوش مصنوعی</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Calendar -->
+                <div class="calendar">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">آذر 1403</h3>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="interactive-btn" onclick="previousMonth()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button class="interactive-btn" onclick="nextMonth()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2 mb-4">
+                        <div class="text-center text-gray-400 py-2">ش</div>
+                        <div class="text-center text-gray-400 py-2">ی</div>
+                        <div class="text-center text-gray-400 py-2">د</div>
+                        <div class="text-center text-gray-400 py-2">س</div>
+                        <div class="text-center text-gray-400 py-2">چ</div>
+                        <div class="text-center text-gray-400 py-2">پ</div>
+                        <div class="text-center text-gray-400 py-2">ج</div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2" id="calendarDays">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+
+                    <button class="interactive-btn w-full mt-6" onclick="generateSmartSchedule()">
+                        <i class="fas fa-magic ml-2"></i>
+                        تولید برنامه هوشمند
+                    </button>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="glass-card">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">برنامه امروز</h3>
+                        <button class="interactive-btn" onclick="showAddScheduleModal()">
+                            <i class="fas fa-plus ml-2"></i>
+                            افزودن
+                        </button>
+                    </div>
+                    <div class="space-y-4" id="todaySchedule">
+                        <div class="flex items-center p-4 bg-blue-500/20 rounded-lg border border-blue-500/30 group hover:bg-blue-500/30 transition-all">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full ml-4"></div>
+                            <div class="flex-1">
+                                <h4 class="font-bold">ریاضی - جبر</h4>
+                                <p class="text-sm text-gray-400">09:00 - 10:30</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-green-500/20 rounded-lg border border-green-500/30 group hover:bg-green-500/30 transition-all">
+                            <div class="w-4 h-4 bg-green-500 rounded-full ml-4"></div>
+                            <div class="flex-1">
+                                <h4 class="font-bold">فیزیک - مکانیک</h4>
+                                <p class="text-sm text-gray-400">11:00 - 12:30</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-yellow-500"></i>
+                                <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-purple-500/20 rounded-lg border border-purple-500/30 group hover:bg-purple-500/30 transition-all">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full ml-4"></div>
+                            <div class="flex-1">
+                                <h4 class="font-bold">شیمی - آلی</h4>
+                                <p class="text-sm text-gray-400">14:00 - 15:30</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-play text-blue-500"></i>
+                                <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-red-500/20 rounded-lg border border-red-500/30 group hover:bg-red-500/30 transition-all">
+                            <div class="w-4 h-4 bg-red-500 rounded-full ml-4"></div>
+                            <div class="flex-1">
+                                <h4 class="font-bold">زیست - ژنتیک</h4>
+                                <p class="text-sm text-gray-400">16:00 - 17:30</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-calendar-plus text-gray-500"></i>
+                                <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                        <button class="interactive-btn flex-1" onclick="generateSmartSchedule()">
+                            <i class="fas fa-magic ml-2"></i>
+                            تولید برنامه هوشمند
+                        </button>
+                        <button class="interactive-btn" onclick="exportSchedule()">
+                            <i class="fas fa-download ml-2"></i>
+                            دانلود
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section id="notes" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4">یادداشت‌های هوشمند</h2>
+                <p class="text-xl text-gray-400">سازماندهی و مدیریت یادداشت‌ها با AI</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Notes List -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold">یادداشت‌های اخیر</h3>
+                            <button class="interactive-btn" onclick="createNewNote()">
+                                <i class="fas fa-plus ml-2"></i>
+                                یادداشت جدید
+                            </button>
+                        </div>
+
+                        <div class="space-y-4" id="notesList">
+                            <div class="note-card">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">فرمول‌های مشتق</h4>
+                                    <span class="text-sm text-gray-400">2 ساعت پیش</span>
+                                </div>
+                                <p class="text-gray-400 mb-3">قوانین اساسی مشتق‌گیری و کاربردهای آن در حل مسائل...</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">ریاضی</span>
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="text-gray-400 hover:text-white" onclick="editNote(1)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-400" onclick="deleteNote(1)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="note-card">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">قوانین نیوتن</h4>
+                                    <span class="text-sm text-gray-400">5 ساعت پیش</span>
+                                </div>
+                                <p class="text-gray-400 mb-3">سه قانون حرکت نیوتن و تأثیر آنها بر حرکت اجسام...</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">فیزیک</span>
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="text-gray-400 hover:text-white" onclick="editNote(2)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-400" onclick="deleteNote(2)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="note-card">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">ساختار اتم</h4>
+                                    <span class="text-sm text-gray-400">1 روز پیش</span>
+                                </div>
+                                <p class="text-gray-400 mb-3">مدل‌های مختلف اتم و کشف الکترون، پروتون و نوترون...</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-sm">شیمی</span>
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="text-gray-400 hover:text-white" onclick="editNote(3)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-400" onclick="deleteNote(3)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="space-y-6">
+                    <div class="glass-card">
+                        <h3 class="text-xl font-bold mb-4">عملیات سریع</h3>
+                        <div class="space-y-3">
+                            <button class="interactive-btn w-full" onclick="captureText()">
+                                <i class="fas fa-camera ml-2"></i>
+                                عکس از متن
+                            </button>
+                            <button class="interactive-btn w-full" onclick="recordAudio()">
+                                <i class="fas fa-microphone ml-2"></i>
+                                ضبط صوتی
+                            </button>
+                            <button class="interactive-btn w-full" onclick="drawDiagram()">
+                                <i class="fas fa-draw-polygon ml-2"></i>
+                                طراحی نمودار
+                            </button>
+                            <button class="interactive-btn w-full" onclick="shareNotes()">
+                                <i class="fas fa-share-alt ml-2"></i>
+                                اشتراک‌گذاری
+                            </button>
+                            <button class="interactive-btn w-full" onclick="aiSummary()">
+                                <i class="fas fa-robot ml-2"></i>
+                                خلاصه با AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 class="text-xl font-bold mb-4">دسته‌بندی‌ها</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center p-2 rounded-lg hover:bg-white/5 cursor-pointer" onclick="filterNotes('math')">
+                                <span class="flex items-center">
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full ml-2"></div>
+                                    ریاضی
+                                </span>
+                                <span class="text-sm text-gray-400">12</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-lg hover:bg-white/5 cursor-pointer" onclick="filterNotes('physics')">
+                                <span class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full ml-2"></div>
+                                    فیزیک
+                                </span>
+                                <span class="text-sm text-gray-400">8</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-lg hover:bg-white/5 cursor-pointer" onclick="filterNotes('chemistry')">
+                                <span class="flex items-center">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full ml-2"></div>
+                                    شیمی
+                                </span>
+                                <span class="text-sm text-gray-400">6</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-lg hover:bg-white/5 cursor-pointer" onclick="filterNotes('biology')">
+                                <span class="flex items-center">
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full ml-2"></div>
+                                    زیست
+                                </span>
+                                <span class="text-sm text-gray-400">10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" onclick="showAdvancedAI()">
+        <i class="fas fa-robot text-2xl"></i>
+    </div>
+
+    <!-- Advanced AI Chat Interface -->
+    <div class="ai-chat-fullscreen" id="aiChatFullscreen">
+        <div class="chat-header">
+            <div class="ai-profile">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold">مربی هوشمند AmirStudy</h3>
+                    <p class="text-sm text-gray-400">آنلاین - آماده کمک</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button class="interactive-btn" onclick="showChatHistory()">
+                    <i class="fas fa-history ml-2"></i>
+                    تاریخچه چت‌ها
+                </button>
+                <button onclick="closeAdvancedAI()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="advancedChatMessages">
+            <div class="message ai">
+                <p>سلام! من مربی هوشمند پیشرفته AmirStudy هستم. 🤖</p>
+                <p class="mt-2">من می‌توانم:</p>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li>سوالات درسی شما را پاسخ دهم</li>
+                    <li>برنامه مطالعاتی شخصی‌سازی شده تهیه کنم</li>
+                    <li>روش‌های مطالعه مناسب پیشنهاد دهم</li>
+                    <li>تمرین‌های تطبیقی طراحی کنم</li>
+                    <li>پیشرفت شما را تحلیل کنم</li>
+                </ul>
+                <p class="mt-2">چطور می‌تونم کمکتون کنم؟</p>
+                <div class="message-time">همین الان</div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <button class="interactive-btn" onclick="voiceInput()">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <input type="text" id="advancedChatInput" class="chat-input" placeholder="سوال خود را بپرسید یا از قابلیت‌های هوشمند استفاده کنید...">
+            <button class="interactive-btn" onclick="sendAdvancedMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Support Chat -->
+    <div class="support-chat" id="supportChat">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold">پشتیبانی</h3>
+            <button onclick="closeSupportChat()" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto mb-4" id="supportMessages">
+            <div class="mb-4 p-3 bg-blue-500/20 rounded-lg">
+                <p class="text-sm">سلام! من اینجا هستم تا به سوالات شما پاسخ دهم. چطور می‌تونم کمکتون کنم؟</p>
+            </div>
+        </div>
+
+        <div class="flex">
+            <input type="text" id="supportInput" class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-sm" placeholder="سوال خود را بپرسید...">
+            <button onclick="sendSupportMessage()" class="interactive-btn mr-2">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Study Mode Overlay -->
+    <div class="study-mode-overlay" id="studyModeOverlay">
+        <div class="study-mode-content">
+            <h2 class="text-4xl font-bold mb-6">حالت تمرکز فعال</h2>
+            <p class="text-xl text-gray-400 mb-8">تمام حواس‌پرتی‌ها مسدود شده‌اند</p>
+            <div class="timer-display mb-8" id="focusTimer">25:00</div>
+            <div class="flex justify-center space-x-4 space-x-reverse">
+                <button class="interactive-btn" onclick="exitStudyMode()">
+                    <i class="fas fa-times ml-2"></i>
+                    خروج از حالت تمرکز
+                </button>
+                <button class="interactive-btn" onclick="extendStudyTime()">
+                    <i class="fas fa-plus ml-2"></i>
+                    افزایش زمان
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subject Details Modal -->
+    <div class="modal" id="subjectModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold" id="subjectTitle">ریاضی</h2>
+                <button onclick="closeModal('subjectModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div id="subjectContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat History Modal -->
+    <div class="modal" id="chatHistoryModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">تاریخچه چت‌ها</h2>
+                <button onclick="closeModal('chatHistoryModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4" id="chatHistoryContent">
+                <div class="glass-card cursor-pointer hover:bg-white/10" onclick="loadChatHistory(1)">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold">چت ریاضی - مشتق</h4>
+                            <p class="text-sm text-gray-400">امروز، 14:30</p>
+                        </div>
+                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded-full">15 پیام</span>
+                    </div>
+                </div>
+
+                <div class="glass-card cursor-pointer hover:bg-white/10" onclick="loadChatHistory(2)">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold">چت فیزیک - نیرو</h4>
+                            <p class="text-sm text-gray-400">دیروز، 16:45</p>
+                        </div>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">8 پیام</span>
+                    </div>
+                </div>
+
+                <div class="glass-card cursor-pointer hover:bg-white/10" onclick="loadChatHistory(3)">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold">چت شیمی - اتم</h4>
+                            <p class="text-sm text-gray-400">2 روز پیش، 10:20</p>
+                        </div>
+                        <span class="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full">22 پیام</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Schedule Modal -->
+    <div class="modal" id="addScheduleModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">افزودن برنامه جدید</h2>
+                <button onclick="closeModal('addScheduleModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form onsubmit="addScheduleItem(event)" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">نام درس</label>
+                    <input type="text" id="scheduleSubject" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400" placeholder="مثال: ریاضی - جبر" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">زمان شروع</label>
+                        <input type="time" id="scheduleStartTime" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">زمان پایان</label>
+                        <input type="time" id="scheduleEndTime" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">رنگ</label>
+                    <div class="flex gap-3">
+                        <button type="button" class="w-8 h-8 bg-blue-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('blue')"></button>
+                        <button type="button" class="w-8 h-8 bg-green-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('green')"></button>
+                        <button type="button" class="w-8 h-8 bg-purple-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('purple')"></button>
+                        <button type="button" class="w-8 h-8 bg-red-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('red')"></button>
+                        <button type="button" class="w-8 h-8 bg-yellow-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('yellow')"></button>
+                        <button type="button" class="w-8 h-8 bg-pink-500 rounded-full border-2 border-transparent hover:border-white transition-all" onclick="selectScheduleColor('pink')"></button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">یادداشت (اختیاری)</label>
+                    <textarea id="scheduleNote" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 h-24 resize-none" placeholder="یادداشت یا توضیحات اضافی..."></textarea>
+                </div>
+
+                <div class="flex gap-3">
+                    <button type="submit" class="interactive-btn flex-1">
+                        <i class="fas fa-plus ml-2"></i>
+                        افزودن برنامه
+                    </button>
+                    <button type="button" onclick="closeModal('addScheduleModal')" class="interactive-btn bg-gray-600 hover:bg-gray-700">
+                        انصراف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note Editor Modal -->
+    <div class="modal" id="noteEditorModal">
+        <div class="modal-content max-w-4xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold" id="noteEditorTitle">یادداشت جدید</h2>
+                <button onclick="closeModal('noteEditorModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveNote(event)" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">عنوان یادداشت</label>
+                    <input type="text" id="noteTitle" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400" placeholder="عنوان یادداشت..." required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">درس</label>
+                        <select id="noteSubject" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white" required>
+                            <option value="">انتخاب درس</option>
+                            <option value="ریاضی">ریاضی</option>
+                            <option value="فیزیک">فیزیک</option>
+                            <option value="شیمی">شیمی</option>
+                            <option value="زیست‌شناسی">زیست‌شناسی</option>
+                            <option value="ادبیات">ادبیات</option>
+                            <option value="تاریخ">تاریخ</option>
+                            <option value="زبان انگلیسی">زبان انگلیسی</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">اولویت</label>
+                        <select id="notePriority" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white">
+                            <option value="low">کم</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="high">زیاد</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">متن یادداشت</label>
+                    <textarea id="noteContent" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 h-48 resize-none" placeholder="متن یادداشت خود را اینجا بنویسید..." required></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">برچسب‌ها</label>
+                    <input type="text" id="noteTags" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400" placeholder="برچسب‌ها را با کاما جدا کنید...">
+                </div>
+
+                <div class="flex gap-3">
+                    <button type="submit" class="interactive-btn flex-1">
+                        <i class="fas fa-save ml-2"></i>
+                        ذخیره یادداشت
+                    </button>
+                    <button type="button" onclick="closeModal('noteEditorModal')" class="interactive-btn bg-gray-600 hover:bg-gray-700">
+                        انصراف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let studyTimer = {
+            minutes: 25,
+            seconds: 0,
+            isRunning: false,
+            interval: null,
+            mode: 'focus'
+        };
+
+        let powerSaveMode = false;
+        let studyModeActive = false;
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let quizAnswers = [];
+
+        // Advanced AI System
+        class AdvancedAI {
+            constructor() {
+                this.context = [];
+                this.userProfile = {
+                    subjects: ['math', 'physics', 'chemistry', 'biology'],
+                    level: 'high_school',
+                    weaknesses: [],
+                    strengths: [],
+                    studyPattern: 'visual'
+                };
+            }
+
+            analyzeQuestion(question) {
+                // Advanced question analysis
+                const keywords = question.toLowerCase().split(' ');
+                const subjects = {
+                    'math': ['ریاضی', 'مشتق', 'انتگرال', 'جبر', 'هندسه', 'معادله'],
+                    'physics': ['فیزیک', 'نیرو', 'انرژی', 'حرکت', 'الکترومغناطیس'],
+                    'chemistry': ['شیمی', 'اتم', 'مولکول', 'واکنش', 'عنصر'],
+                    'biology': ['زیست', 'سلول', 'ژن', 'DNA', 'پروتئین']
+                };
+
+                let detectedSubject = 'general';
+                let confidence = 0;
+
+                for (const [subject, terms] of Object.entries(subjects)) {
+                    const matches = terms.filter(term => keywords.includes(term)).length;
+                    if (matches > confidence) {
+                        confidence = matches;
+                        detectedSubject = subject;
+                    }
+                }
+
+                return { subject: detectedSubject, confidence };
+            }
+
+            generateResponse(question) {
+                const analysis = this.analyzeQuestion(question);
+                const responses = {
+                    math: [
+                        'این یک سوال ریاضی جالب است! بیایید گام به گام حلش کنیم.',
+                        'برای حل این مسئله ریاضی، ابتدا باید مفاهیم پایه را بررسی کنیم.',
+                        'این نوع سوال در امتحانات کنکور بسیار مهم است. اجازه دهید روش حل را توضیح دهم.'
+                    ],
+                    physics: [
+                        'فیزیک همیشه جذاب است! این سوال به مفاهیم بنیادی مربوط می‌شود.',
+                        'برای درک بهتر این موضوع فیزیک، بیایید از قوانین اساسی شروع کنیم.',
+                        'این مسئله فیزیک نیاز به تجسم دارد. اجازه دهید مرحله به مرحله توضیح دهم.'
+                    ],
+                    chemistry: [
+                        'شیمی علم تغییرات است! این سوال به ساختار اتمی مربوط می‌شود.',
+                        'برای حل این مسئله شیمی، باید واکنش‌ها را به دقت بررسی کنیم.',
+                        'این موضوع در شیمی آلی/معدنی بسیار کاربردی است.'
+                    ],
+                    biology: [
+                        'زیست‌شناسی علم زندگی است! این سوال به فرآیندهای حیاتی مربوط می‌شود.',
+                        'برای درک این موضوع زیستی، بیایید از سطح سلولی شروع کنیم.',
+                        'این مفهوم در ژنتیک/فیزیولوژی نقش مهمی دارد.'
+                    ],
+                    general: [
+                        'سوال جالبی پرسیدید! اجازه دهید کمکتان کنم.',
+                        'می‌توانم در این موضوع راهنمایی‌تان کنم.',
+                        'بیایید این مسئله را با هم حل کنیم.'
+                    ]
+                };
+
+                const subjectResponses = responses[analysis.subject] || responses.general;
+                return subjectResponses[Math.floor(Math.random() * subjectResponses.length)];
+            }
+
+            generateStudyPlan(subject, duration, level) {
+                const plans = {
+                    math: {
+                        beginner: ['مرور اعداد و عملیات پایه', 'جبر ساده', 'هندسه مقدماتی'],
+                        intermediate: ['معادلات درجه دوم', 'مثلثات', 'لگاریتم'],
+                        advanced: ['مشتق و انتگرال', 'معادلات دیفرانسیل', 'آمار و احتمال']
+                    },
+                    physics: {
+                        beginner: ['مفاهیم پایه حرکت', 'نیرو و جرم', 'انرژی'],
+                        intermediate: ['الکترومغناطیس', 'امواج', 'نور'],
+                        advanced: ['فیزیک کوانتوم', 'نسبیت', 'فیزیک هسته‌ای']
+                    }
+                };
+
+                return plans[subject]?.[level] || ['مطالعه کلی موضوع'];
+            }
+        }
+
+        const ai = new AdvancedAI();
+
+        // Comprehensive Quiz System
+        const quizData = {
+            math: [
+                {
+                    question: "مشتق تابع f(x) = x³ + 2x² - 5x + 3 کدام است؟",
+                    options: ["3x² + 4x - 5", "x² + 2x - 5", "3x² + 2x - 5", "3x + 4x - 5"],
+                    correct: 0,
+                    explanation: "برای مشتق‌گیری، ضریب هر جمله در توان آن ضرب شده و توان یکی کم می‌شود."
+                },
+                {
+                    question: "حاصل انتگرال ∫2x dx کدام است؟",
+                    options: ["x² + C", "2x² + C", "x²/2 + C", "2x + C"],
+                    correct: 0,
+                    explanation: "انتگرال 2x برابر x² + C است."
+                },
+                {
+                    question: "معادله درجه دوم x² - 5x + 6 = 0 چه ریشه‌هایی دارد؟",
+                    options: ["x = 2, x = 3", "x = 1, x = 6", "x = -2, x = -3", "x = 0, x = 5"],
+                    correct: 0,
+                    explanation: "با تجزیه (x-2)(x-3) = 0 به ریشه‌های x = 2 و x = 3 می‌رسیم."
+                },
+                {
+                    question: "sin(30°) برابر است با:",
+                    options: ["1/2", "√3/2", "1", "√2/2"],
+                    correct: 0,
+                    explanation: "سینوس 30 درجه برابر 1/2 است."
+                },
+                {
+                    question: "لگاریتم طبیعی e برابر است با:",
+                    options: ["1", "0", "e", "∞"],
+                    correct: 0,
+                    explanation: "ln(e) = 1 زیرا e¹ = e"
+                }
+            ],
+            physics: [
+                {
+                    question: "قانون دوم نیوتن چیست؟",
+                    options: ["F = ma", "F = mv", "F = m/a", "F = a/m"],
+                    correct: 0,
+                    explanation: "قانون دوم نیوتن بیان می‌کند که نیرو برابر جرم ضربدر شتاب است."
+                },
+                {
+                    question: "سرعت نور در خلاء چقدر است؟",
+                    options: ["3×10⁸ m/s", "3×10⁶ m/s", "3×10¹⁰ m/s", "3×10⁴ m/s"],
+                    correct: 0,
+                    explanation: "سرعت نور در خلاء تقریباً 300,000,000 متر بر ثانیه است."
+                },
+                {
+                    question: "واحد اندازه‌گیری انرژی در SI چیست؟",
+                    options: ["ژول (J)", "وات (W)", "نیوتن (N)", "پاسکال (Pa)"],
+                    correct: 0,
+                    explanation: "ژول واحد اندازه‌گیری انرژی در سیستم بین‌المللی واحدها است."
+                },
+                {
+                    question: "قانون اول ترمودینامیک بیان می‌کند:",
+                    options: ["انرژی نابود نمی‌شود", "آنتروپی افزایش می‌یابد", "دما ثابت است", "فشار ثابت است"],
+                    correct: 0,
+                    explanation: "قانون اول ترمودینامیک بیان می‌کند که انرژی نه خلق می‌شود و نه نابود."
+                },
+                {
+                    question: "مقاومت الکتریکی با چه واحدی اندازه‌گیری می‌شود؟",
+                    options: ["اهم (Ω)", "آمپر (A)", "ولت (V)", "وات (W)"],
+                    correct: 0,
+                    explanation: "اهم واحد اندازه‌گیری مقاومت الکتریکی است."
+                }
+            ],
+            chemistry: [
+                {
+                    question: "فرمول شیمیایی آب چیست؟",
+                    options: ["H₂O", "HO₂", "H₂O₂", "HO"],
+                    correct: 0,
+                    explanation: "آب از دو اتم هیدروژن و یک اتم اکسیژن تشکیل شده است."
+                },
+                {
+                    question: "عدد اتمی کربن چقدر است؟",
+                    options: ["6", "12", "14", "8"],
+                    correct: 0,
+                    explanation: "کربن دارای 6 پروتون است، بنابراین عدد اتمی آن 6 است."
+                },
+                {
+                    question: "کدام گاز بیشترین درصد جو زمین را تشکیل می‌دهد؟",
+                    options: ["نیتروژن", "اکسیژن", "کربن دی‌اکسید", "آرگون"],
+                    correct: 0,
+                    explanation: "نیتروژن حدود 78% جو زمین را تشکیل می‌دهد."
+                },
+                {
+                    question: "pH آب خالص چقدر است؟",
+                    options: ["7", "0", "14", "1"],
+                    correct: 0,
+                    explanation: "آب خالص دارای pH برابر 7 است که نشان‌دهنده خنثی بودن آن است."
+                },
+                {
+                    question: "فرمول نمک طعام چیست؟",
+                    options: ["NaCl", "KCl", "CaCl₂", "MgCl₂"],
+                    correct: 0,
+                    explanation: "نمک طعام کلرید سدیم با فرمول NaCl است."
+                }
+            ],
+            biology: [
+                {
+                    question: "کوچکترین واحد زندگی چیست؟",
+                    options: ["سلول", "بافت", "اندام", "دستگاه"],
+                    correct: 0,
+                    explanation: "سلول کوچکترین واحد ساختاری و عملکردی موجودات زنده است."
+                },
+                {
+                    question: "DNA مخفف چیست؟",
+                    options: ["Deoxyribonucleic Acid", "Ribonucleic Acid", "Amino Acid", "Fatty Acid"],
+                    correct: 0,
+                    explanation: "DNA مخفف دئوکسی ریبونوکلئیک اسید است."
+                },
+                {
+                    question: "فتوسنتز در کدام قسمت سلول گیاهی انجام می‌شود؟",
+                    options: ["کلروپلاست", "میتوکندری", "هسته", "ریبوزوم"],
+                    correct: 0,
+                    explanation: "فتوسنتز در کلروپلاست‌ها انجام می‌شود."
+                },
+                {
+                    question: "چند کروموزوم در سلول‌های انسان وجود دارد؟",
+                    options: ["46", "23", "48", "44"],
+                    correct: 0,
+                    explanation: "انسان دارای 46 کروموزوم در 23 جفت است."
+                },
+                {
+                    question: "کدام ویتامین برای جذب کلسیم ضروری است؟",
+                    options: ["ویتامین D", "ویتامین C", "ویتامین A", "ویتامین B"],
+                    correct: 0,
+                    explanation: "ویتامین D برای جذب کلسیم در روده ضروری است."
+                }
+            ],
+            literature: [
+                {
+                    question: "حافظ در کدام شهر زندگی می‌کرد؟",
+                    options: ["شیراز", "اصفهان", "تهران", "مشهد"],
+                    correct: 0,
+                    explanation: "حافظ شیرازی در شهر شیراز زندگی می‌کرد."
+                },
+                {
+                    question: "شاهنامه اثر کیست؟",
+                    options: ["فردوسی", "حافظ", "سعدی", "مولوی"],
+                    correct: 0,
+                    explanation: "شاهنامه اثر حکیم ابوالقاسم فردوسی است."
+                },
+                {
+                    question: "کدام شاعر به 'لسان الغیب' معروف است؟",
+                    options: ["حافظ", "فردوسی", "سعدی", "خیام"],
+                    correct: 0,
+                    explanation: "حافظ به لسان الغیب معروف است."
+                }
+            ],
+            history: [
+                {
+                    question: "کوروش کبیر بنیانگذار کدام امپراتوری بود؟",
+                    options: ["هخامنشی", "ساسانی", "پارت", "مادی"],
+                    correct: 0,
+                    explanation: "کوروش کبیر بنیانگذار امپراتوری هخامنشی بود."
+                },
+                {
+                    question: "جنگ جهانی اول در چه سالی شروع شد؟",
+                    options: ["1914", "1918", "1939", "1945"],
+                    correct: 0,
+                    explanation: "جنگ جهانی اول در سال 1914 شروع شد."
+                },
+                {
+                    question: "انقلاب اسلامی ایران در چه سالی رخ داد؟",
+                    options: ["1357", "1356", "1358", "1359"],
+                    correct: 0,
+                    explanation: "انقلاب اسلامی ایران در سال 1357 رخ داد."
+                }
+            ],
+            english: [
+                {
+                    question: "What is the past tense of 'go'?",
+                    options: ["went", "gone", "going", "goes"],
+                    correct: 0,
+                    explanation: "The past tense of 'go' is 'went'."
+                },
+                {
+                    question: "Which article is used before vowel sounds?",
+                    options: ["an", "a", "the", "no article"],
+                    correct: 0,
+                    explanation: "'An' is used before words that begin with vowel sounds."
+                },
+                {
+                    question: "What does 'beautiful' mean in Persian?",
+                    options: ["زیبا", "بزرگ", "کوچک", "سریع"],
+                    correct: 0,
+                    explanation: "'Beautiful' به معنای زیبا است."
+                }
+            ]
+        };
+
+        // Study Methods Database
+        const studyMethods = {
+            math: {
+                title: "روش‌های مطالعه ریاضی",
+                methods: [
+                    {
+                        name: "روش حل مسئله گام به گام",
+                        steps: [
+                            "مسئله را با دقت بخوانید",
+                            "داده‌ها و مجهولات را مشخص کنید",
+                            "فرمول‌های مربوطه را یادآوری کنید",
+                            "گام به گام حل کنید",
+                            "پاسخ را بررسی کنید"
+                        ]
+                    },
+                    {
+                        name: "روش تمرین مکرر",
+                        steps: [
+                            "هر روز حداقل 10 مسئله حل کنید",
+                            "از آسان به سخت پیش بروید",
+                            "اشتباهات را یادداشت کنید",
+                            "مسائل اشتباه را دوباره حل کنید"
+                        ]
+                    }
+                ]
+            },
+            physics: {
+                title: "روش‌های مطالعه فیزیک",
+                methods: [
+                    {
+                        name: "روش تجسم و درک مفهومی",
+                        steps: [
+                            "مفاهیم را با مثال‌های روزمره ربط دهید",
+                            "نمودارها و شکل‌ها را ترسیم کنید",
+                            "آزمایش‌های ساده انجام دهید",
+                            "قوانین را از حفظ نکنید، درک کنید"
+                        ]
+                    },
+                    {
+                        name: "روش حل مسئله فیزیک",
+                        steps: [
+                            "شکل مسئله را ترسیم کنید",
+                            "نیروها و متغیرها را مشخص کنید",
+                            "قانون مناسب را انتخاب کنید",
+                            "واحدها را بررسی کنید"
+                        ]
+                    }
+                ]
+            },
+            chemistry: {
+                title: "روش‌های مطالعه شیمی",
+                methods: [
+                    {
+                        name: "روش درک ساختاری",
+                        steps: [
+                            "ساختار اتم‌ها را درک کنید",
+                            "جدول تناوبی را به خاطر بسپارید",
+                            "واکنش‌ها را متعادل کنید",
+                            "مکانیسم واکنش‌ها را یاد بگیرید"
+                        ]
+                    }
+                ]
+            },
+            biology: {
+                title: "روش‌های مطالعه زیست‌شناسی",
+                methods: [
+                    {
+                        name: "روش سیستماتیک",
+                        steps: [
+                            "از کل به جزء مطالعه کنید",
+                            "نقشه‌های مفهومی بکشید",
+                            "فرآیندها را گام به گام یاد بگیرید",
+                            "با تصاویر و مدل‌ها کار کنید"
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createNeuralNetwork();
+            generateCalendar();
+            animateStats();
+            createParticles();
+            updateTimer();
+            registerServiceWorker();
+            setupBackgroundTimer();
+        });
+
+        // Service Worker Registration for PWA
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', function(event) {
+                        console.log('Service Worker installed');
+                    });
+
+                    self.addEventListener('message', function(event) {
+                        if (event.data && event.data.type === 'TIMER_UPDATE') {
+                            // Handle timer updates in background
+                        }
+                    });
+                `;
+
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            }
+        }
+
+        // Background Timer Setup
+        function setupBackgroundTimer() {
+            // Use Web Workers for background timer
+            if (typeof Worker !== 'undefined') {
+                const workerCode = `
+                    let timerInterval;
+                    let timerData = { minutes: 25, seconds: 0, isRunning: false };
+
+                    self.onmessage = function(e) {
+                        const { type, data } = e.data;
+
+                        switch(type) {
+                            case 'START_TIMER':
+                                timerData = { ...timerData, ...data, isRunning: true };
+                                startTimer();
+                                break;
+                            case 'PAUSE_TIMER':
+                                timerData.isRunning = false;
+                                clearInterval(timerInterval);
+                                break;
+                            case 'RESET_TIMER':
+                                timerData = { minutes: 25, seconds: 0, isRunning: false };
+                                clearInterval(timerInterval);
+                                break;
+                        }
+                    };
+
+                    function startTimer() {
+                        timerInterval = setInterval(() => {
+                            if (timerData.seconds === 0) {
+                                if (timerData.minutes === 0) {
+                                    clearInterval(timerInterval);
+                                    timerData.isRunning = false;
+                                    self.postMessage({ type: 'TIMER_FINISHED', data: timerData });
+                                    return;
+                                }
+                                timerData.minutes--;
+                                timerData.seconds = 59;
+                            } else {
+                                timerData.seconds--;
+                            }
+
+                            self.postMessage({ type: 'TIMER_UPDATE', data: timerData });
+                        }, 1000);
+                    }
+                `;
+
+                const blob = new Blob([workerCode], { type: 'application/javascript' });
+                const worker = new Worker(URL.createObjectURL(blob));
+
+                worker.onmessage = function(e) {
+                    const { type, data } = e.data;
+
+                    switch(type) {
+                        case 'TIMER_UPDATE':
+                            studyTimer = { ...studyTimer, ...data };
+                            updateTimer();
+                            break;
+                        case 'TIMER_FINISHED':
+                            showNotification('زمان مطالعه تمام شد! استراحت کنید.');
+                            playNotificationSound();
+                            break;
+                    }
+                };
+
+                window.timerWorker = worker;
+            }
+        }
+
+        // Neural Network Creation
+        function createNeuralNetwork() {
+            const network = document.getElementById('neuralNetwork');
+            const nodeCount = 50;
+            const nodes = [];
+
+            // Create nodes
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.className = 'neural-node';
+                node.style.left = Math.random() * 100 + '%';
+                node.style.top = Math.random() * 100 + '%';
+                node.style.animationDelay = Math.random() * 3 + 's';
+                network.appendChild(node);
+                nodes.push(node);
+            }
+
+            // Create connections
+            for (let i = 0; i < nodeCount / 2; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'neural-connection';
+
+                const startNode = nodes[Math.floor(Math.random() * nodes.length)];
+                const endNode = nodes[Math.floor(Math.random() * nodes.length)];
+
+                const startRect = startNode.getBoundingClientRect();
+                const endRect = endNode.getBoundingClientRect();
+
+                const distance = Math.sqrt(
+                    Math.pow(endRect.left - startRect.left, 2) +
+                    Math.pow(endRect.top - startRect.top, 2)
+                );
+
+                const angle = Math.atan2(
+                    endRect.top - startRect.top,
+                    endRect.left - startRect.left
+                ) * 180 / Math.PI;
+
+                connection.style.width = distance + 'px';
+                connection.style.left = startRect.left + 'px';
+                connection.style.top = startRect.top + 'px';
+                connection.style.transform = `rotate(${angle}deg)`;
+                connection.style.animationDelay = Math.random() * 4 + 's';
+
+                network.appendChild(connection);
+            }
+        }
+
+        // Create Particles
+        function createParticles() {
+            const particleCount = 30;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Animate Statistics
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                const increment = target / 50;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current);
+                }, 40);
+            });
+        }
+
+        // Generate Calendar
+        function generateCalendar() {
+            const calendarDays = document.getElementById('calendarDays');
+            const daysInMonth = 30;
+            const startDay = 3; // Start from Wednesday
+
+            calendarDays.innerHTML = '';
+
+            // Empty cells for start of month
+            for (let i = 0; i < startDay; i++) {
+                const emptyDay = document.createElement('div');
+                calendarDays.appendChild(emptyDay);
+            }
+
+            // Days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+
+                if (day === 15) {
+                    dayElement.classList.add('active');
+                }
+
+                if ([5, 12, 18, 25].includes(day)) {
+                    dayElement.classList.add('has-study');
+                }
+
+                dayElement.addEventListener('click', () => selectDate(day));
+                calendarDays.appendChild(dayElement);
+            }
+        }
+
+        // Timer Functions
+        function updateTimer() {
+            const timerDisplay = document.getElementById('studyTimer');
+            const focusTimer = document.getElementById('focusTimer');
+            const timeString = `${studyTimer.minutes.toString().padStart(2, '0')}:${studyTimer.seconds.toString().padStart(2, '0')}`;
+
+            if (timerDisplay) timerDisplay.textContent = timeString;
+            if (focusTimer) focusTimer.textContent = timeString;
+        }
+
+        function startTimer() {
+            if (window.timerWorker) {
+                window.timerWorker.postMessage({
+                    type: 'START_TIMER',
+                    data: studyTimer
+                });
+            } else {
+                // Fallback to regular timer
+                if (!studyTimer.isRunning) {
+                    studyTimer.isRunning = true;
+                    studyTimer.interval = setInterval(() => {
+                        if (studyTimer.seconds === 0) {
+                            if (studyTimer.minutes === 0) {
+                                clearInterval(studyTimer.interval);
+                                studyTimer.isRunning = false;
+                                showNotification('زمان مطالعه تمام شد! استراحت کنید.');
+                                playNotificationSound();
+                                return;
+                            }
+                            studyTimer.minutes--;
+                            studyTimer.seconds = 59;
+                        } else {
+                            studyTimer.seconds--;
+                        }
+                        updateTimer();
+                    }, 1000);
+                }
+            }
+
+            showNotification('تایمر مطالعه شروع شد!');
+        }
+
+        function pauseTimer() {
+            if (window.timerWorker) {
+                window.timerWorker.postMessage({ type: 'PAUSE_TIMER' });
+            } else {
+                if (studyTimer.isRunning) {
+                    clearInterval(studyTimer.interval);
+                    studyTimer.isRunning = false;
+                }
+            }
+            showNotification('تایمر متوقف شد.');
+        }
+
+        function resetTimer() {
+            if (window.timerWorker) {
+                window.timerWorker.postMessage({ type: 'RESET_TIMER' });
+            } else {
+                clearInterval(studyTimer.interval);
+                studyTimer.isRunning = false;
+                studyTimer.minutes = 25;
+                studyTimer.seconds = 0;
+            }
+            updateTimer();
+            showNotification('تایمر ریست شد.');
+        }
+
+        function setTimerMode(mode, minutes) {
+            studyTimer.mode = mode;
+            studyTimer.minutes = minutes;
+            studyTimer.seconds = 0;
+
+            const modeText = {
+                'focus': 'حالت تمرکز',
+                'break': 'حالت استراحت',
+                'long': 'استراحت طولانی'
+            };
+
+            document.getElementById('timerMode').textContent = modeText[mode];
+            updateTimer();
+            showNotification(`حالت تایمر به ${modeText[mode]} تغییر کرد.`);
+        }
+
+        // Advanced AI Functions
+        function showAdvancedAI() {
+            const aiChat = document.getElementById('aiChatFullscreen');
+            aiChat.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdvancedAI() {
+            const aiChat = document.getElementById('aiChatFullscreen');
+            aiChat.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function sendAdvancedMessage() {
+            const input = document.getElementById('advancedChatInput');
+            const messages = document.getElementById('advancedChatMessages');
+            const message = input.value.trim();
+
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message user';
+                userMessage.innerHTML = `
+                    <p>${message}</p>
+                    <div class="message-time">${new Date().toLocaleTimeString('fa-IR')}</div>
+                `;
+                messages.appendChild(userMessage);
+
+                // Show typing indicator
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'typing-indicator';
+                typingIndicator.innerHTML = `
+                    <span>در حال تایپ</span>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+                messages.appendChild(typingIndicator);
+
+                // Simulate AI processing time
+                setTimeout(() => {
+                    messages.removeChild(typingIndicator);
+
+                    const aiResponse = document.createElement('div');
+                    aiResponse.className = 'message ai';
+                    aiResponse.innerHTML = `
+                        <p>${ai.generateResponse(message)}</p>
+                        <div class="message-time">${new Date().toLocaleTimeString('fa-IR')}</div>
+                    `;
+                    messages.appendChild(aiResponse);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1500);
+
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        // Support Chat Functions
+        function showSupportChat() {
+            const supportChat = document.getElementById('supportChat');
+            supportChat.classList.add('active');
+        }
+
+        function closeSupportChat() {
+            const supportChat = document.getElementById('supportChat');
+            supportChat.classList.remove('active');
+        }
+
+        function sendSupportMessage() {
+            const input = document.getElementById('supportInput');
+            const messages = document.getElementById('supportMessages');
+            const message = input.value.trim();
+
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'mb-4 p-3 bg-white/10 rounded-lg text-left';
+                userMessage.innerHTML = `<p class="text-sm">${message}</p>`;
+                messages.appendChild(userMessage);
+
+                // Simulate support response
+                setTimeout(() => {
+                    const supportResponse = document.createElement('div');
+                    supportResponse.className = 'mb-4 p-3 bg-blue-500/20 rounded-lg';
+                    supportResponse.innerHTML = `<p class="text-sm">پیام شما دریافت شد. تیم پشتیبانی در اسرع وقت پاسخ خواهد داد.</p>`;
+                    messages.appendChild(supportResponse);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        // Power Save Mode
+        function togglePowerSave() {
+            powerSaveMode = !powerSaveMode;
+            const indicator = document.getElementById('powerSaveIndicator');
+
+            if (powerSaveMode) {
+                indicator.classList.add('active');
+                // Reduce animations and effects
+                document.body.style.filter = 'brightness(0.8)';
+                showNotification('حالت ذخیره انرژی فعال شد.');
+            } else {
+                indicator.classList.remove('active');
+                document.body.style.filter = 'brightness(1)';
+                showNotification('حالت ذخیره انرژی غیرفعال شد.');
+            }
+        }
+
+        // Study Mode Functions
+        function toggleStudyMode() {
+            const overlay = document.getElementById('studyModeOverlay');
+            studyModeActive = !studyModeActive;
+
+            if (studyModeActive) {
+                overlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                startTimer();
+                showNotification('حالت تمرکز فعال شد!');
+            } else {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function exitStudyMode() {
+            toggleStudyMode();
+            pauseTimer();
+        }
+
+        function extendStudyTime() {
+            studyTimer.minutes += 10;
+            updateTimer();
+            showNotification('10 دقیقه به زمان مطالعه اضافه شد.');
+        }
+
+        // Subject Functions
+        function openSubjectDetails(subject) {
+            const modal = document.getElementById('subjectModal');
+            const title = document.getElementById('subjectTitle');
+            const content = document.getElementById('subjectContent');
+
+            const subjectNames = {
+                'math': 'ریاضی',
+                'physics': 'فیزیک',
+                'chemistry': 'شیمی',
+                'biology': 'زیست‌شناسی',
+                'literature': 'ادبیات',
+                'history': 'تاریخ',
+                'english': 'زبان انگلیسی'
+            };
+
+            title.textContent = subjectNames[subject] || subject;
+
+            // Load study methods
+            const methods = studyMethods[subject];
+            if (methods) {
+                content.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-6">${methods.title}</h3>
+                    <div class="space-y-6">
+                        ${methods.methods.map(method => `
+                            <div class="study-method">
+                                <h4 class="method-title">${method.name}</h4>
+                                <ol class="method-steps">
+                                    ${method.steps.map(step => `<li>${step}</li>`).join('')}
+                                </ol>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-8">
+                        <button class="interactive-btn ml-4" onclick="startSubjectQuiz('${subject}')">
+                            <i class="fas fa-question-circle ml-2"></i>
+                            شروع آزمون
+                        </button>
+                        <button class="interactive-btn" onclick="generateStudyPlan('${subject}')">
+                            <i class="fas fa-calendar-alt ml-2"></i>
+                            تولید برنامه مطالعه
+                        </button>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <p class="text-gray-400 mb-6">اطلاعات تفصیلی این درس به زودی اضافه خواهد شد.</p>
+                    <button class="interactive-btn" onclick="closeModal('subjectModal')">
+                        بازگشت
+                    </button>
+                `;
+            }
+
+            modal.classList.add('active');
+        }
+
+        // Quiz Functions
+        function startQuiz(subject) {
+            currentQuiz = quizData[subject] || [];
+            currentQuestion = 0;
+            quizAnswers = [];
+            loadQuestion();
+            showNotification(`آزمون ${subject} شروع شد!`);
+        }
+
+        function loadQuestion() {
+            if (currentQuestion < currentQuiz.length) {
+                const question = currentQuiz[currentQuestion];
+                document.getElementById('questionNumber').textContent = currentQuestion + 1;
+                document.getElementById('totalQuestions').textContent = currentQuiz.length;
+                document.getElementById('questionText').textContent = question.question;
+
+                const optionsContainer = document.getElementById('quizOptions');
+                optionsContainer.innerHTML = '';
+
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'quiz-option';
+                    optionElement.onclick = () => selectOption(index);
+                    optionElement.innerHTML = `<span>${String.fromCharCode(65 + index)}) ${option}</span>`;
+                    optionsContainer.appendChild(optionElement);
+                });
+
+                // Update navigation buttons
+                document.getElementById('prevBtn').disabled = currentQuestion === 0;
+                document.getElementById('nextBtn').textContent = currentQuestion === currentQuiz.length - 1 ? 'اتمام آزمون' : 'سوال بعد';
+            }
+        }
+
+        function selectOption(optionIndex) {
+            const options = document.querySelectorAll('.quiz-option');
+            const question = currentQuiz[currentQuestion];
+
+            // Remove previous selections
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                option.style.pointerEvents = 'auto';
+            });
+
+            // Mark selected option
+            options[optionIndex].classList.add('selected');
+            quizAnswers[currentQuestion] = optionIndex;
+
+            // Show correct/incorrect after selection
+            setTimeout(() => {
+                options.forEach((option, index) => {
+                    option.style.pointerEvents = 'none';
+                    if (index === question.correct) {
+                        option.classList.add('correct');
+                    } else if (index === optionIndex && index !== question.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                // Show explanation
+                showQuestionExplanation(question.explanation, optionIndex === question.correct);
+
+                // Enable next button after showing answer
+                setTimeout(() => {
+                    options.forEach(option => option.style.pointerEvents = 'auto');
+                }, 2000);
+
+            }, 500);
+        }
+
+        function showQuestionExplanation(explanation, isCorrect) {
+            const existingExplanation = document.querySelector('.question-explanation');
+            if (existingExplanation) {
+                existingExplanation.remove();
+            }
+
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = `question-explanation mt-4 p-4 rounded-lg border ${isCorrect ? 'bg-green-500/20 border-green-500/50 text-green-300' : 'bg-red-500/20 border-red-500/50 text-red-300'}`;
+            explanationDiv.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fas ${isCorrect ? 'fa-check-circle text-green-400' : 'fa-times-circle text-red-400'} text-xl mt-1"></i>
+                    <div>
+                        <h4 class="font-bold mb-2">${isCorrect ? 'پاسخ صحیح!' : 'پاسخ نادرست!'}</h4>
+                        <p>${explanation}</p>
+                    </div>
+                </div>
+            `;
+
+            const quizContainer = document.getElementById('quizContainer');
+            const nextBtn = document.getElementById('nextBtn');
+            quizContainer.insertBefore(explanationDiv, nextBtn.parentElement);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < currentQuiz.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            let correctAnswers = 0;
+            currentQuiz.forEach((question, index) => {
+                if (quizAnswers[index] === question.correct) {
+                    correctAnswers++;
+                }
+            });
+
+            const score = Math.round((correctAnswers / currentQuiz.length) * 100);
+            showNotification(`آزمون تمام شد! نمره شما: ${score}%`);
+
+            // Show results
+            const resultModal = document.createElement('div');
+            resultModal.className = 'modal active';
+            resultModal.innerHTML = `
+                <div class="modal-content">
+                    <h2 class="text-3xl font-bold mb-6">نتیجه آزمون</h2>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-bold text-green-400 mb-4">${score}%</div>
+                        <p class="text-xl">شما ${correctAnswers} سوال از ${currentQuiz.length} سوال را درست پاسخ دادید</p>
+                    </div>
+                    <button class="interactive-btn w-full" onclick="closeQuizResult()">
+                        بازگشت به داشبورد
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(resultModal);
+        }
+
+        function closeQuizResult() {
+            const resultModal = document.querySelector('.modal.active');
+            if (resultModal) {
+                document.body.removeChild(resultModal);
+            }
+        }
+
+        function startSubjectQuiz(subject) {
+            closeModal('subjectModal');
+            startQuiz(subject);
+        }
+
+        // Notes Functions
+        let notes = [
+            {
+                id: 1,
+                title: "فرمول‌های مشتق",
+                content: "قوانین اساسی مشتق‌گیری و کاربردهای آن در حل مسائل...",
+                subject: "ریاضی",
+                date: new Date(Date.now() - 2 * 60 * 60 * 1000)
+            },
+            {
+                id: 2,
+                title: "قوانین نیوتن",
+                content: "سه قانون حرکت نیوتن و تأثیر آنها بر حرکت اجسام...",
+                subject: "فیزیک",
+                date: new Date(Date.now() - 5 * 60 * 60 * 1000)
+            },
+            {
+                id: 3,
+                title: "ساختار اتم",
+                content: "مدل‌های مختلف اتم و کشف الکترون، پروتون و نوترون...",
+                subject: "شیمی",
+                date: new Date(Date.now() - 24 * 60 * 60 * 1000)
+            }
+        ];
+
+        // Global variables for schedule and notes
+        let selectedScheduleColor = 'blue';
+        let currentEditingNoteId = null;
+
+        function createNewNote() {
+            currentEditingNoteId = null;
+            document.getElementById('noteEditorTitle').textContent = 'یادداشت جدید';
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteSubject').value = '';
+            document.getElementById('notePriority').value = 'medium';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteTags').value = '';
+
+            const modal = document.getElementById('noteEditorModal');
+            modal.classList.add('active');
+        }
+
+        function saveNote(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('noteTitle').value;
+            const subject = document.getElementById('noteSubject').value;
+            const priority = document.getElementById('notePriority').value;
+            const content = document.getElementById('noteContent').value;
+            const tags = document.getElementById('noteTags').value;
+
+            if (currentEditingNoteId) {
+                // Edit existing note
+                const noteIndex = notes.findIndex(n => n.id === currentEditingNoteId);
+                if (noteIndex !== -1) {
+                    notes[noteIndex] = {
+                        ...notes[noteIndex],
+                        title,
+                        subject,
+                        priority,
+                        content,
+                        tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
+                        date: new Date()
+                    };
+                    showNotification("یادداشت ویرایش شد!");
+                }
+            } else {
+                // Create new note
+                const newNote = {
+                    id: notes.length + 1,
+                    title,
+                    subject,
+                    priority,
+                    content,
+                    tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
+                    date: new Date()
+                };
+
+                notes.unshift(newNote);
+                showNotification("یادداشت جدید اضافه شد!");
+            }
+
+            renderNotes();
+            closeModal('noteEditorModal');
+        }
+
+        function startComprehensiveQuiz() {
+            // Create a comprehensive quiz with questions from all subjects
+            const allQuestions = [];
+            Object.values(quizData).forEach(subjectQuestions => {
+                allQuestions.push(...subjectQuestions);
+            });
+
+            // Shuffle and select 20 questions
+            const shuffled = allQuestions.sort(() => 0.5 - Math.random());
+            currentQuiz = shuffled.slice(0, 20);
+            currentQuestion = 0;
+            quizAnswers = [];
+
+            loadQuestion();
+            showNotification("آزمون جامع شروع شد! 20 سوال از تمام دروس");
+        }
+
+        function showAddScheduleModal() {
+            document.getElementById('scheduleSubject').value = '';
+            document.getElementById('scheduleStartTime').value = '';
+            document.getElementById('scheduleEndTime').value = '';
+            document.getElementById('scheduleNote').value = '';
+            selectedScheduleColor = 'blue';
+
+            // Reset color selection
+            document.querySelectorAll('#addScheduleModal button[onclick^="selectScheduleColor"]').forEach(btn => {
+                btn.classList.remove('border-white');
+                btn.classList.add('border-transparent');
+            });
+
+            const modal = document.getElementById('addScheduleModal');
+            modal.classList.add('active');
+        }
+
+        function selectScheduleColor(color) {
+            selectedScheduleColor = color;
+
+            // Update visual selection
+            document.querySelectorAll('#addScheduleModal button[onclick^="selectScheduleColor"]').forEach(btn => {
+                btn.classList.remove('border-white');
+                btn.classList.add('border-transparent');
+            });
+
+            event.target.classList.remove('border-transparent');
+            event.target.classList.add('border-white');
+        }
+
+        function addScheduleItem(event) {
+            event.preventDefault();
+
+            const subject = document.getElementById('scheduleSubject').value;
+            const startTime = document.getElementById('scheduleStartTime').value;
+            const endTime = document.getElementById('scheduleEndTime').value;
+            const note = document.getElementById('scheduleNote').value;
+
+            const todaySchedule = document.getElementById('todaySchedule');
+            const scheduleElement = document.createElement('div');
+            scheduleElement.className = `flex items-center p-4 bg-${selectedScheduleColor}-500/20 rounded-lg border border-${selectedScheduleColor}-500/30 group hover:bg-${selectedScheduleColor}-500/30 transition-all`;
+            scheduleElement.innerHTML = `
+                <div class="w-4 h-4 bg-${selectedScheduleColor}-500 rounded-full ml-4"></div>
+                <div class="flex-1">
+                    <h4 class="font-bold">${subject}</h4>
+                    <p class="text-sm text-gray-400">${startTime} - ${endTime}</p>
+                    ${note ? `<p class="text-xs text-gray-500 mt-1">${note}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-calendar-plus text-gray-500"></i>
+                    <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                        <i class="fas fa-trash text-sm"></i>
+                    </button>
+                </div>
+            `;
+
+            todaySchedule.appendChild(scheduleElement);
+            closeModal('addScheduleModal');
+            showNotification("برنامه جدید اضافه شد!");
+        }
+
+        function deleteScheduleItem(button) {
+            if (confirm("آیا مطمئن هستید که می‌خواهید این برنامه را حذف کنید؟")) {
+                const scheduleItem = button.closest('.flex');
+                scheduleItem.remove();
+                showNotification("برنامه حذف شد!");
+            }
+        }
+
+        function exportSchedule() {
+            const scheduleItems = document.querySelectorAll('#todaySchedule .flex');
+            let scheduleText = "برنامه مطالعاتی امروز:\n\n";
+
+            scheduleItems.forEach((item, index) => {
+                const title = item.querySelector('h4').textContent;
+                const time = item.querySelector('p').textContent;
+                scheduleText += `${index + 1}. ${title} - ${time}\n`;
+            });
+
+            // Create and download file
+            const blob = new Blob([scheduleText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'schedule.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification("برنامه دانلود شد!");
+        }
+
+        function renderNotes() {
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '';
+
+            notes.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note-card';
+                noteElement.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">${note.title}</h4>
+                        <span class="text-sm text-gray-400">${getTimeAgo(note.date)}</span>
+                    </div>
+                    <p class="text-gray-400 mb-3">${note.content.substring(0, 100)}...</p>
+                    <div class="flex justify-between items-center">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">${note.subject}</span>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="text-gray-400 hover:text-white" onclick="editNote(${note.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-400" onclick="deleteNote(${note.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                notesList.appendChild(noteElement);
+            });
+        }
+
+        function editNote(noteId) {
+            const note = notes.find(n => n.id === noteId);
+            if (note) {
+                currentEditingNoteId = noteId;
+                document.getElementById('noteEditorTitle').textContent = 'ویرایش یادداشت';
+                document.getElementById('noteTitle').value = note.title;
+                document.getElementById('noteSubject').value = note.subject;
+                document.getElementById('notePriority').value = note.priority || 'medium';
+                document.getElementById('noteContent').value = note.content;
+                document.getElementById('noteTags').value = note.tags ? note.tags.join(', ') : '';
+
+                const modal = document.getElementById('noteEditorModal');
+                modal.classList.add('active');
+            }
+        }
+
+        function deleteNote(noteId) {
+            if (confirm("آیا مطمئن هستید که می‌خواهید این یادداشت را حذف کنید؟")) {
+                notes = notes.filter(n => n.id !== noteId);
+                renderNotes();
+                showNotification("یادداشت حذف شد!");
+            }
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInMinutes = Math.floor((now - date) / (1000 * 60));
+
+            if (diffInMinutes < 60) {
+                return `${diffInMinutes} دقیقه پیش`;
+            } else if (diffInMinutes < 1440) {
+                return `${Math.floor(diffInMinutes / 60)} ساعت پیش`;
+            } else {
+                return `${Math.floor(diffInMinutes / 1440)} روز پیش`;
+            }
+        }
+
+        function filterNotes(subject) {
+            const filteredNotes = notes.filter(note =>
+                note.subject.toLowerCase().includes(subject.toLowerCase())
+            );
+
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '';
+
+            filteredNotes.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note-card';
+                noteElement.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">${note.title}</h4>
+                        <span class="text-sm text-gray-400">${getTimeAgo(note.date)}</span>
+                    </div>
+                    <p class="text-gray-400 mb-3">${note.content.substring(0, 100)}...</p>
+                    <div class="flex justify-between items-center">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">${note.subject}</span>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="text-gray-400 hover:text-white" onclick="editNote(${note.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-400" onclick="deleteNote(${note.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                notesList.appendChild(noteElement);
+            });
+
+            showNotification(`یادداشت‌های ${subject} نمایش داده شد`);
+        }
+
+        // Schedule Functions
+        function generateSmartSchedule() {
+            const schedules = [
+                { subject: "ریاضی - جبر", time: "09:00 - 10:30", status: "completed", color: "blue" },
+                { subject: "فیزیک - مکانیک", time: "11:00 - 12:30", status: "current", color: "green" },
+                { subject: "شیمی - آلی", time: "14:00 - 15:30", status: "upcoming", color: "purple" },
+                { subject: "زیست - ژنتیک", time: "16:00 - 17:30", status: "upcoming", color: "red" },
+                { subject: "ادبیات - شعر", time: "18:00 - 19:00", status: "upcoming", color: "yellow" }
+            ];
+
+            const todaySchedule = document.getElementById('todaySchedule');
+            todaySchedule.innerHTML = '';
+
+            schedules.forEach(schedule => {
+                const statusIcons = {
+                    completed: '<i class="fas fa-check-circle text-green-500"></i>',
+                    current: '<i class="fas fa-clock text-yellow-500"></i>',
+                    upcoming: '<i class="fas fa-calendar-plus text-gray-500"></i>'
+                };
+
+                const scheduleElement = document.createElement('div');
+                scheduleElement.className = `flex items-center p-4 bg-${schedule.color}-500/20 rounded-lg border border-${schedule.color}-500/30 group hover:bg-${schedule.color}-500/30 transition-all`;
+                scheduleElement.innerHTML = `
+                    <div class="w-4 h-4 bg-${schedule.color}-500 rounded-full ml-4"></div>
+                    <div class="flex-1">
+                        <h4 class="font-bold">${schedule.subject}</h4>
+                        <p class="text-sm text-gray-400">${schedule.time}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${statusIcons[schedule.status]}
+                        <button class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition-all" onclick="deleteScheduleItem(this)">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                `;
+                todaySchedule.appendChild(scheduleElement);
+            });
+
+            showNotification("برنامه هوشمند تولید شد!");
+        }
+
+
+
+        function selectDate(day) {
+            const calendarDays = document.querySelectorAll('.calendar-day');
+            calendarDays.forEach(d => d.classList.remove('active'));
+            event.target.classList.add('active');
+            showNotification(`تاریخ ${day} انتخاب شد`);
+        }
+
+        function previousMonth() {
+            showNotification("ماه قبل");
+        }
+
+        function nextMonth() {
+            showNotification("ماه بعد");
+        }
+
+        // Study Session Functions
+        function startStudySession() {
+            const subjects = ['ریاضی', 'فیزیک', 'شیمی', 'زیست‌شناسی'];
+            const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
+
+            showNotification(`جلسه مطالعه ${randomSubject} شروع شد!`);
+            startTimer();
+
+            // Update progress
+            const progressElement = document.getElementById('todayProgress');
+            const currentProgress = parseInt(progressElement.textContent);
+            const newProgress = Math.min(currentProgress + 5, 100);
+            progressElement.textContent = newProgress + '%';
+        }
+
+        // Progress Functions
+        function showProgressDetails() {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold">جزئیات پیشرفت</h2>
+                        <button onclick="closeProgressModal()" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card">
+                            <h3 class="text-xl font-bold mb-4">پیشرفت هفتگی</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>ریاضی</span>
+                                    <span class="text-green-400">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>فیزیک</span>
+                                    <span class="text-blue-400">70%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 70%"></div>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>شیمی</span>
+                                    <span class="text-red-400">60%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-red-500 h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 class="text-xl font-bold mb-4">آمار تفصیلی</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span>کل ساعات مطالعه:</span>
+                                    <span class="font-bold">127 ساعت</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>میانگین روزانه:</span>
+                                    <span class="font-bold">3.2 ساعت</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>بهترین روز:</span>
+                                    <span class="font-bold">جمعه (5.5 ساعت)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>درس محبوب:</span>
+                                    <span class="font-bold">ریاضی</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function closeProgressModal() {
+            const modal = document.querySelector('.modal.active');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+
+        function showDetailedStats() {
+            showProgressDetails();
+        }
+
+        // AI Functions Enhancement
+        function generateStudyPlan(subject) {
+            const plans = ai.generateStudyPlan(subject, 'week', 'intermediate');
+
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold">برنامه مطالعه ${subject}</h2>
+                        <button onclick="closeStudyPlanModal()" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${plans.map((plan, index) => `
+                            <div class="glass-card">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold ml-4">
+                                        ${index + 1}
+                                    </div>
+                                    <span>${plan}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-6 flex justify-center">
+                        <button class="interactive-btn" onclick="saveStudyPlan()">
+                            <i class="fas fa-save ml-2"></i>
+                            ذخیره برنامه
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            showNotification("برنامه مطالعه تولید شد!");
+        }
+
+        function closeStudyPlanModal() {
+            const modal = document.querySelector('.modal.active');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+
+        function saveStudyPlan() {
+            showNotification("برنامه مطالعه ذخیره شد!");
+            closeStudyPlanModal();
+        }
+
+        // Additional Note Functions
+        function captureText() {
+            showNotification("قابلیت عکس از متن به زودی اضافه می‌شود");
+        }
+
+        function recordAudio() {
+            showNotification("قابلیت ضبط صوتی به زودی اضافه می‌شود");
+        }
+
+        function drawDiagram() {
+            showNotification("قابلیت طراحی نمودار به زودی اضافه می‌شود");
+        }
+
+        function shareNotes() {
+            showNotification("یادداشت‌ها آماده اشتراک‌گذاری شدند!");
+        }
+
+        function aiSummary() {
+            showNotification("خلاصه‌سازی با هوش مصنوعی در حال انجام...");
+            setTimeout(() => {
+                showNotification("خلاصه آماده شد!");
+            }, 2000);
+        }
+
+        // Voice Input
+        function voiceInput() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.lang = 'fa-IR';
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('advancedChatInput').value = transcript;
+                    showNotification("صدای شما تشخیص داده شد!");
+                };
+                recognition.start();
+                showNotification("در حال گوش دادن...");
+            } else {
+                showNotification("مرورگر شما از تشخیص صدا پشتیبانی نمی‌کند");
+            }
+        }
+
+        // Chat History Functions
+        function showChatHistory() {
+            const modal = document.getElementById('chatHistoryModal');
+            modal.classList.add('active');
+        }
+
+        function loadChatHistory(chatId) {
+            showNotification(`چت شماره ${chatId} بارگذاری شد`);
+            closeModal('chatHistoryModal');
+        }
+
+        // Subject Management
+        function addNewSubject() {
+            const subjectName = prompt("نام درس جدید:");
+            if (subjectName) {
+                showNotification(`درس ${subjectName} اضافه شد!`);
+            }
+        }
+
+        // Modal Functions
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+        }
+
+        // Notification System
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+
+            notificationText.textContent = message;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Sound Notification
+        function playNotificationSound() {
+            // Create a simple beep sound using Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + Enter to send message in AI chat
+            if (e.ctrlKey && e.key === 'Enter') {
+                const aiInput = document.getElementById('advancedChatInput');
+                if (aiInput === document.activeElement) {
+                    sendAdvancedMessage();
+                }
+            }
+
+            // Escape to close modals
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                }
+
+                const aiChat = document.getElementById('aiChatFullscreen');
+                if (aiChat.style.display === 'flex') {
+                    closeAdvancedAI();
+                }
+            }
+        });
+
+        // Enter key for chat inputs
+        document.getElementById('advancedChatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendAdvancedMessage();
+            }
+        });
+
+        document.getElementById('supportInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendSupportMessage();
+            }
+        });
+
+        // Initialize notes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderNotes();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ae170cf277c992',t:'MTc1NDQ3ODY1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
